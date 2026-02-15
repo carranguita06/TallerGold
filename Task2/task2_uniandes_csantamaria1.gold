@@ -1,0 +1,33 @@
+using gold.structures.automaton.*
+using gold.visualization.automaton.*
+
+
+procedure main(args:String[]) begin
+    A := createAutomaton()
+    GAutomataFrame.show(A)
+end
+
+function getName() begin
+    return "Cantidad de 1's pares y cantidad de 2's multiplos de 3"
+end
+
+function createAutomaton():IAutomaton begin
+    
+    Q := {0,1} × {0,1,2}
+    Σ := {'0', '1','2'}
+    q := ⟨0, 0⟩
+    F := { ⟨1, 0⟩ }
+    
+    M := GDeterministicAutomaton(Q, Σ, q, F, δ)
+    return M
+end
+
+function δ(⟨par, residuo⟩, σ) begin
+    if σ = '0' then
+        return ⟨par, residuo⟩
+    else if σ = '1' then
+        return ⟨(par + 1) % 2, residuo⟩
+    else
+        return ⟨par, (residuo + 1) % 3⟩
+	end
+end
